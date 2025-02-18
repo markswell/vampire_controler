@@ -22,7 +22,7 @@ class _Horizontalpoints extends State<Horizontalpoints> {
   int current = 0;
   int max = 10;
 
-  void _setWildpower(int current) {
+  void _setPoints(int current) {
     setState(() {
       if (current == 1 && this.current == 1) {
         this.current = 0;
@@ -32,13 +32,13 @@ class _Horizontalpoints extends State<Horizontalpoints> {
     });
   }
 
-  void _addWildpower() {
+  void _addPoints() {
     setState(() {
       max++;
     });
   }
 
-  void _lassWildpower() {
+  void _lassPoints() {
     setState(() {
       max--;
     });
@@ -65,14 +65,14 @@ class _Horizontalpoints extends State<Horizontalpoints> {
                 Row(
                   children: [
                     IconButton(
-                      onPressed: _lassWildpower,
+                      onPressed: _lassPoints,
                       icon: Icon(
                         Icons.remove,
                         color: Colors.black,
                       ),
                     ),
                     IconButton(
-                      onPressed: _addWildpower,
+                      onPressed: _addPoints,
                       icon: Icon(
                         Icons.add,
                         color: Colors.black,
@@ -90,7 +90,9 @@ class _Horizontalpoints extends State<Horizontalpoints> {
               current,
               widget.empty,
               widget.filled,
-              _setWildpower,
+              MediaQuery.of(context).size.width,
+              10,
+              _setPoints,
             ),
           ),
         ],

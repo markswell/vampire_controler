@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'components/player_status.dart';
+import 'package:vampire_controller/pages/character_create.dart';
+import 'package:vampire_controller/pages/character_list.dart';
+import 'package:vampire_controller/utils/AppRoutes.dart';
+import 'pages/player_status.dart';
 
 void main() {
   runApp(const MyApp());
@@ -8,7 +11,6 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -18,7 +20,11 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const PlayerStatus(),
+      routes: {
+        AppRoutes.HOME: (_) => CharacterListPage(),
+        AppRoutes.CHARACTER_STATUS: (_) => PlayerStatus(),
+        AppRoutes.CREATE_CHARACTER: (_) => CharacterCreatePage(),
+      },
     );
   }
 }
