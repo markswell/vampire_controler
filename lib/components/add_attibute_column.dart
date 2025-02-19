@@ -1,20 +1,28 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:vampire_controller/components/creation_fixed_points.dart';
 import 'package:vampire_controller/model/attribute.dart';
+import 'package:vampire_controller/model/describle.dart';
 
 class AddAttibuteColumn extends StatefulWidget {
+  final bool? isDescridable;
   final bool variable;
+  final bool uneditable;
   final int max;
   final String title;
-  final List<Attribute> attributes;
+  final List<Attribute>? attributes;
+  final List<Describle>? descridable;
 
-  const AddAttibuteColumn({
-    super.key,
-    required this.max,
-    required this.title,
-    required this.variable,
-    required this.attributes,
-  });
+  const AddAttibuteColumn(
+      {super.key,
+      this.isDescridable = false,
+      this.uneditable = false,
+      required this.max,
+      required this.title,
+      required this.variable,
+      this.attributes,
+      this.descridable});
 
   @override
   State<AddAttibuteColumn> createState() => _AddAttibuteColumnState();
@@ -24,17 +32,25 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
   bool _vampireExpanded = false;
 
   Widget build(BuildContext context) {
-    final length = widget.attributes.length;
-    String attributeName;
+    final _attributes = widget.attributes ?? [];
+    final _descridable = widget.descridable ?? [];
+    bool _isDescridable = widget.isDescridable ?? false;
+    final _attributeLength = _attributes.length;
+    final _descridableLenght = _descridable.length;
+
     return Column(
       children: [
         AnimatedContainer(
           duration: Duration(milliseconds: 0),
           margin: EdgeInsets.only(right: 8),
-          height: length == 0
+          height: _attributeLength == 0 && _descridableLenght == 0
               ? 50
               : (_vampireExpanded
-                  ? ((length > 0 ? length : 1) * 40) + (60)
+                  ? ((_attributeLength > 0
+                              ? _attributeLength
+                              : _descridableLenght) *
+                          60) +
+                      60
                   : 50),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
@@ -51,19 +67,32 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                       children: [
                         widget.variable
                             ? IconButton(
-                                onPressed: () async {
-                                  openTextFieldModal(context, widget.title)
-                                      .then(
-                                    (value) {
-                                      if (value!.isNotEmpty) {
-                                        widget.attributes
-                                            .add(Attribute(value, 0));
-                                        _vampireExpanded = true;
-                                        setState(() {});
+                                onPressed: _isDescridable
+                                    ? () async {
+                                        openDescridabledModal(
+                                                context, widget.title)
+                                            .then((value) {
+                                          if (value!.id.isNotEmpty) {
+                                            _descridable.add(value);
+                                            _vampireExpanded = true;
+                                            setState(() {});
+                                          }
+                                        });
                                       }
-                                    },
-                                  );
-                                },
+                                    : () async {
+                                        openTextFieldModal(
+                                                context, widget.title)
+                                            .then(
+                                          (value) {
+                                            if (value!.isNotEmpty) {
+                                              _attributes
+                                                  .add(Attribute(value, 0));
+                                              _vampireExpanded = true;
+                                              setState(() {});
+                                            }
+                                          },
+                                        );
+                                      },
                                 icon: Icon(
                                   Icons.add,
                                   color: Colors.black,
@@ -85,19 +114,42 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                   ],
                 ),
                 AnimatedContainer(
-                  height:
-                      length == 0 ? 0 : (_vampireExpanded ? (length * 40) : 0),
+                  height: _attributeLength == 0 && _descridableLenght == 0
+                      ? 0
+                      : (_vampireExpanded
+                          ? ((_attributeLength > 0
+                                  ? _attributeLength
+                                  : _descridableLenght) *
+                              60)
+                          : 0),
                   duration: Duration(milliseconds: 0),
                   child: Column(
-                    children: [
-                      ...widget.attributes.map((a) {
-                        return CreationFixedPoints(
-                          max: widget.max,
-                          attribute: a,
-                          title: a.description,
-                        );
-                      }),
-                    ],
+                    children: _isDescridable
+                        ? [
+                            ..._descridable.map((e) => Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      e.title ?? '',
+                                      style: TextStyle(fontSize: 15),
+                                    ),
+                                    Spacer(),
+                                  ],
+                                )),
+                          ]
+                        : [
+                            ..._attributes.map(
+                              (a) {
+                                return CreationFixedPoints(
+                                  uneditable: widget.uneditable,
+                                  max: widget.max,
+                                  attribute: a,
+                                  title: a.description,
+                                );
+                              },
+                            ),
+                          ],
                   ),
                 )
               ],
@@ -119,7 +171,7 @@ Future<String?> openTextFieldModal(BuildContext context, String title) async {
         title: Text(title),
         content: TextField(
           onChanged: (value) {
-            textoDigitado = value; // Atualiza o valor do texto digitado
+            textoDigitado = value;
           },
           decoration: InputDecoration(hintText: 'Digite aqui...'),
         ),
@@ -133,6 +185,73 @@ Future<String?> openTextFieldModal(BuildContext context, String title) async {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop(textoDigitado);
+            },
+            child: Text('Confirmar'),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+Future<Describle?> openDescridabledModal(
+    BuildContext context, String title) async {
+  String? nome;
+  String? local;
+  String? descricao;
+
+  return showDialog<Describle>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.8,
+              maxHeight: MediaQuery.of(context).size.height * 0.4,
+            ),
+            child: Column(
+              children: [
+                TextField(
+                  onChanged: (value) {
+                    nome = value;
+                  },
+                  decoration: InputDecoration(hintText: 'Nome'),
+                ),
+                TextField(
+                  onChanged: (value) {
+                    local = value;
+                  },
+                  decoration: InputDecoration(hintText: 'Livro/pagina'),
+                ),
+                TextField(
+                  minLines: 3,
+                  maxLines: 5,
+                  onChanged: (value) {
+                    descricao = value;
+                  },
+                  decoration: InputDecoration(hintText: 'Descrição'),
+                )
+              ],
+            ),
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(
+                  Describle(id: '', description: '', location: '', title: ''));
+            },
+            child: Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(Describle(
+                  id: Random().nextDouble().toString(),
+                  description: descricao,
+                  location: local,
+                  title: nome));
             },
             child: Text('Confirmar'),
           ),

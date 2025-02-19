@@ -88,6 +88,7 @@ class _Horizontalpoints extends State<Horizontalpoints> {
               context,
               max,
               current,
+              false,
               widget.empty,
               widget.filled,
               MediaQuery.of(context).size.width,

@@ -11,7 +11,12 @@ import 'package:vampire_controller/repository/shared_preferency_repository.dart'
 
 class CharacterCreatePage extends StatefulWidget {
   Character? character;
-  CharacterCreatePage({super.key, this.character});
+  bool uneditable;
+  CharacterCreatePage({
+    super.key,
+    this.character,
+    this.uneditable = false,
+  });
 
   @override
   State<CharacterCreatePage> createState() => _CharacterCreatePageState();
@@ -50,30 +55,42 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
     var appBar = CustomAppBar.create();
     appBar.actions!.add(
       IconButton(
-        onPressed: () {
-          SharedPreferencyRepository.getString(Character.CHARACTERES).then(
-            (characteresListString) {
-              List<dynamic> characteresListDynamic = jsonDecode(
-                  characteresListString.isEmpty ? '[]' : characteresListString);
-
-              var list = characteresListDynamic
-                  .map((e) => jsonDecode(jsonEncode(e)))
-                  .toList();
-
-              var indexWhere = list.indexWhere((c) => c['id'] == character.id);
-              if (indexWhere < 0) {
-                list.add(character);
-              } else {
-                list[indexWhere] = character;
+        onPressed: widget.uneditable
+            ? () {
+                setState(() {
+                  widget.uneditable = false;
+                });
               }
+            : () {
+                SharedPreferencyRepository.getString(Character.CHARACTERES)
+                    .then(
+                  (characteresListString) {
+                    List<dynamic> characteresListDynamic = jsonDecode(
+                        characteresListString.isEmpty
+                            ? '[]'
+                            : characteresListString);
 
-              SharedPreferencyRepository.saveString(
-                  Character.CHARACTERES, jsonEncode(list));
-              Navigator.of(context).pop(list);
-            },
-          );
-        },
-        icon: Icon(Icons.save),
+                    var list = characteresListDynamic
+                        .map((e) => jsonDecode(jsonEncode(e)))
+                        .toList();
+
+                    var indexWhere =
+                        list.indexWhere((c) => c['id'] == character.id);
+                    if (indexWhere < 0) {
+                      list.add(character);
+                    } else {
+                      list[indexWhere] = character;
+                    }
+
+                    SharedPreferencyRepository.saveString(
+                        Character.CHARACTERES, jsonEncode(list));
+                    Navigator.of(context).pop(list);
+                  },
+                );
+              },
+        icon: Icon(
+          widget.uneditable ? Icons.edit : Icons.save,
+        ),
       ),
     );
     return SafeArea(
@@ -84,61 +101,87 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
           child: Column(
             children: [
               CharacterDescription(
+                uneditable: widget.uneditable,
                 character: character,
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 10,
                 attributes: character.fisicos,
                 title: 'Fisicos',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 10,
                 attributes: character.sociais,
                 title: 'Sociais',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 10,
                 attributes: character.mentais,
                 title: 'Mentais',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 10,
                 attributes: character.talentos,
                 title: 'Talentos',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 10,
                 attributes: character.pericias,
                 title: 'Pericias',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 10,
                 attributes: character.conhecimentos,
                 title: 'Conhecimentos',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: false,
                 max: 5,
                 attributes: character.virtudes,
                 title: 'Virtudes',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: true,
                 max: 10,
                 attributes: character.antecedentes,
                 title: 'Antecedentes',
               ),
               AddAttibuteColumn(
+                uneditable: widget.uneditable,
                 variable: true,
                 max: 10,
                 attributes: character.disciplinas,
                 title: 'Disciplinas',
+              ),
+              AddAttibuteColumn(
+                uneditable: widget.uneditable,
+                variable: true,
+                max: 10,
+                isDescridable: true,
+                descridable: character.qualidades,
+                title: 'Qualidades/Defeitos',
+              ),
+              AddAttibuteColumn(
+                uneditable: widget.uneditable,
+                variable: true,
+                max: 10,
+                isDescridable: true,
+                descridable: character.rituais,
+                title: 'Rituais',
               ),
             ],
           ),

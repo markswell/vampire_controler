@@ -5,6 +5,7 @@ class PointsUtils {
       BuildContext context,
       int max,
       int current,
+      bool uneditable,
       String empty,
       String filled,
       double widthScreen,
@@ -13,10 +14,11 @@ class PointsUtils {
     List<InkWell> points = [];
     for (int i = 1; i - 1 < max; i++) {
       if (i > current) {
-        points.add(_createInkWell(empty, widthScreen, scaleImage, i, function));
+        points.add(_createInkWell(
+            empty, widthScreen, scaleImage, i, uneditable, function));
       } else {
-        points
-            .add(_createInkWell(filled, widthScreen, scaleImage, i, function));
+        points.add(_createInkWell(
+            filled, widthScreen, scaleImage, i, uneditable, function));
       }
     }
     return points;
@@ -27,10 +29,11 @@ class PointsUtils {
     double widthScreen,
     double scaleImage,
     int wildpower,
+    bool uneditable,
     void Function(int) function,
   ) {
     return InkWell(
-      onTap: () => function(wildpower),
+      onTap: () => uneditable ? () {} : function(wildpower),
       child: Image(
         image: AssetImage(imageUrl),
         width: widthScreen / scaleImage,

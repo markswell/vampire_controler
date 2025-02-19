@@ -3,7 +3,9 @@ import 'package:vampire_controller/model/character.dart';
 
 class CharacterDescription extends StatefulWidget {
   final Character character;
-  const CharacterDescription({super.key, required this.character});
+  final uneditable;
+  const CharacterDescription(
+      {super.key, required this.character, this.uneditable = false});
 
   @override
   State<CharacterDescription> createState() => _CharacterDescriptionState();
@@ -64,6 +66,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                 child: Column(
                   children: [
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: nomeController,
                       decoration: InputDecoration(
                         hintText: 'Nome',
@@ -71,6 +74,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.nome = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: jogadorController,
                       decoration: InputDecoration(
                         hintText: 'Jogador',
@@ -78,6 +82,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.jogador = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: cronicaController,
                       decoration: InputDecoration(
                         hintText: 'Crônica',
@@ -85,6 +90,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.cronica = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: naturezaController,
                       decoration: InputDecoration(
                         hintText: 'Natureza',
@@ -92,6 +98,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.natureza = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: comportamentoController,
                       decoration: InputDecoration(
                         hintText: 'Comportamento',
@@ -99,6 +106,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.comportamento = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: conceitoController,
                       decoration: InputDecoration(
                         hintText: 'Conceito',
@@ -106,6 +114,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.conceito = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: claController,
                       decoration: InputDecoration(
                         hintText: 'Clã',
@@ -113,6 +122,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.cla = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: geracaoController,
                       decoration: InputDecoration(
                         hintText: 'Geração',
@@ -120,6 +130,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
                       onChanged: (str) => widget.character.geracao = str,
                     ),
                     TextFormField(
+                      readOnly: widget.uneditable,
                       controller: senhorController,
                       decoration: InputDecoration(
                         hintText: 'Senhor',

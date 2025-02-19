@@ -6,9 +6,11 @@ import 'package:vampire_controller/utils/image_path_utils.dart';
 class CreationFixedPoints extends StatefulWidget {
   int max;
   String title;
+  bool uneditable;
   Attribute attribute;
   CreationFixedPoints({
     super.key,
+    this.uneditable = false,
     required this.max,
     required this.title,
     required this.attribute,
@@ -56,6 +58,7 @@ class _CreationFixedPointsState extends State<CreationFixedPoints> {
                   context,
                   widget.max,
                   current,
+                  widget.uneditable,
                   PONTO_PERMANENTE_BRANCO,
                   PONTO_PERMANENTE_PREENCHIDO,
                   MediaQuery.of(context).size.width / 2,

@@ -87,12 +87,13 @@ class _CharacterListPageState extends State<CharacterListPage> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => CharacterCreatePage(
+                                      uneditable: true,
                                       character: characters[index],
                                     ),
                                   ),
                                 ).then(_returnmentSaved);
                               },
-                              icon: Icon(Icons.update),
+                              icon: Icon(Icons.visibility_outlined),
                             ),
                             IconButton(
                               onPressed: () {
@@ -124,32 +125,3 @@ class _CharacterListPageState extends State<CharacterListPage> {
     });
   }
 }
-// ListTile(
-//                     onTap: () {
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => CharacterCreatePage(
-                      //       character: characters[index],
-                      //     ),
-                      //   ),
-                      // ).then(_returnmentSaved);
-//                     },
-//                     trailing: IconButton(
-//                       onPressed: () {
-                        // characters.removeAt(index);
-                        // SharedPreferencyRepository.saveString(
-                        //     Character.CHARACTERES, jsonEncode(characters));
-                        // setState(() {});
-//                       },
-//                       icon: Icon(
-//                         Icons.delete,
-//                         color: Colors.black,
-//                       ),
-//                     ),
-//                     title: Text(
-//                       characters[index].nome,
-//                       style: TextStyle(color: Colors.black),
-//                     ),
-//                     subtitle: Text(characters[index].cla),
-//                   );
