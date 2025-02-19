@@ -47,10 +47,8 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
               ? 50
               : (_vampireExpanded
                   ? ((_attributeLength > 0
-                              ? _attributeLength
-                              : _descridableLenght) *
-                          60) +
-                      60
+                      ? (_attributeLength * 60) + 50
+                      : (_descridableLenght * 25) + 50))
                   : 50),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
@@ -61,52 +59,84 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                   children: [
                     Text(
                       widget.title,
-                      style: TextStyle(fontSize: 30),
+                      style: TextStyle(fontSize: 20),
                     ),
                     Row(
                       children: [
                         widget.variable && !widget.uneditable
-                            ? IconButton(
-                                onPressed: _isDescridable
-                                    ? () async {
-                                        openDescridabledModal(
-                                                context, widget.title)
-                                            .then((value) {
-                                          if (value!.id.isNotEmpty) {
-                                            _descridable.add(value);
-                                            _vampireExpanded = true;
-                                            setState(() {});
-                                          }
-                                        });
-                                      }
-                                    : () async {
-                                        openTextFieldModal(
-                                                context, widget.title)
-                                            .then(
-                                          (value) {
-                                            if (value!.isNotEmpty) {
-                                              _attributes
-                                                  .add(Attribute(value, 0));
-                                              _vampireExpanded = true;
+                            ? SizedBox(
+                                width: 30,
+                                child: IconButton(
+                                  onPressed: _isDescridable
+                                      ? () async {
+                                          openDescridabledRemoveModal(context,
+                                                  widget.descridable ?? [])
+                                              .then((desc) {
+                                            bool isNotNull = desc != null;
+                                            if (isNotNull) {
+                                              widget.descridable?.clear();
+                                              widget.descridable?.addAll(
+                                                  desc as Iterable<Describle>);
                                               setState(() {});
                                             }
-                                          },
-                                        );
-                                      },
-                                icon: Icon(
-                                  Icons.add,
-                                  color: Colors.black,
+                                          });
+                                        }
+                                      : () async {},
+                                  icon: Icon(
+                                    Icons.remove,
+                                    color: Colors.black,
+                                  ),
                                 ),
                               )
                             : Text(''),
-                        IconButton(
-                          onPressed: () => setState(
-                              () => _vampireExpanded = !_vampireExpanded),
-                          icon: Icon(
-                            _vampireExpanded
-                                ? Icons.expand_less
-                                : Icons.expand_more,
-                            color: Colors.black,
+                        widget.variable && !widget.uneditable
+                            ? SizedBox(
+                                width: 30,
+                                child: IconButton(
+                                  onPressed: _isDescridable
+                                      ? () async {
+                                          openDescridabledAddModal(
+                                                  context, widget.title)
+                                              .then((value) {
+                                            if (value!.id.isNotEmpty) {
+                                              _descridable.add(value);
+                                              _vampireExpanded = true;
+                                              setState(() {});
+                                            }
+                                          });
+                                        }
+                                      : () async {
+                                          openTextFieldModal(
+                                                  context, widget.title)
+                                              .then(
+                                            (value) {
+                                              if (value!.isNotEmpty) {
+                                                _attributes
+                                                    .add(Attribute(value, 0));
+                                                _vampireExpanded = true;
+                                                setState(() {});
+                                              }
+                                            },
+                                          );
+                                        },
+                                  icon: Icon(
+                                    Icons.add,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              )
+                            : Text(''),
+                        SizedBox(
+                          width: 30,
+                          child: IconButton(
+                            onPressed: () => setState(
+                                () => _vampireExpanded = !_vampireExpanded),
+                            icon: Icon(
+                              _vampireExpanded
+                                  ? Icons.expand_less
+                                  : Icons.expand_more,
+                              color: Colors.black,
+                            ),
                           ),
                         ),
                       ],
@@ -117,10 +147,9 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                   height: _attributeLength == 0 && _descridableLenght == 0
                       ? 0
                       : (_vampireExpanded
-                          ? ((_attributeLength > 0
-                                  ? _attributeLength
-                                  : _descridableLenght) *
-                              60)
+                          ? (_attributeLength > 0
+                              ? _attributeLength * 60
+                              : _descridableLenght * 25)
                           : 0),
                   duration: Duration(milliseconds: 0),
                   child: Column(
@@ -194,7 +223,7 @@ Future<String?> openTextFieldModal(BuildContext context, String title) async {
   );
 }
 
-Future<Describle?> openDescridabledModal(
+Future<Describle?> openDescridabledAddModal(
     BuildContext context, String title) async {
   String? nome;
   String? local;
@@ -256,6 +285,46 @@ Future<Describle?> openDescridabledModal(
             child: Text('Confirmar'),
           ),
         ],
+      );
+    },
+  );
+}
+
+Future<List<Describle>?> openDescridabledRemoveModal(
+    BuildContext context, List<Describle> descridables) async {
+  List<Describle> listaModificavel = List.from(descridables);
+
+  return showDialog<List<Describle>>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text('Delete o indesejado'),
+        content: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.4,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                ...listaModificavel.map((e) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(e.title ?? ''),
+                      IconButton(
+                        onPressed: () {
+                          var indexWhere = listaModificavel
+                              .indexWhere((el) => e.id == el.id);
+                          listaModificavel.removeAt(indexWhere);
+                          Navigator.of(context).pop(listaModificavel);
+                        },
+                        icon: Icon(Icons.delete),
+                      ),
+                    ],
+                  );
+                }),
+              ],
+            ),
+          ),
+        ),
       );
     },
   );

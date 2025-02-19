@@ -36,23 +36,26 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
     senhorController.text = widget.character.senhor;
     return AnimatedContainer(
       duration: Duration(milliseconds: 0),
-      height: _vampireExpanded ? (9 * 50) + 90 : 70,
+      height: _vampireExpanded ? (9 * 50) + 60 : 60,
       child: Column(
         children: [
           ListTile(
             title: Text(
-              'Vampiro...',
-              style: TextStyle(fontSize: 30),
+              'Vampiro',
+              style: TextStyle(fontSize: 20),
             ),
-            trailing: IconButton(
-              onPressed: () {
-                setState(() {
-                  _vampireExpanded = !_vampireExpanded;
-                });
-              },
-              icon: Icon(
-                _vampireExpanded ? Icons.expand_less : Icons.expand_more,
-                color: Colors.black,
+            trailing: SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  setState(() {
+                    _vampireExpanded = !_vampireExpanded;
+                  });
+                },
+                icon: Icon(
+                  _vampireExpanded ? Icons.expand_less : Icons.expand_more,
+                  color: Colors.black,
+                ),
               ),
             ),
           ),

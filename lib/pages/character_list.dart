@@ -97,11 +97,16 @@ class _CharacterListPageState extends State<CharacterListPage> {
                             ),
                             IconButton(
                               onPressed: () {
-                                characters.removeAt(index);
-                                SharedPreferencyRepository.saveString(
-                                    Character.CHARACTERES,
-                                    jsonEncode(characters));
-                                setState(() {});
+                                confirmDeletedModal(context).then((confirm) {
+                                  bool delete = confirm ?? false;
+                                  if (delete) {
+                                    characters.removeAt(index);
+                                    SharedPreferencyRepository.saveString(
+                                        Character.CHARACTERES,
+                                        jsonEncode(characters));
+                                    setState(() {});
+                                  }
+                                });
                               },
                               icon: Icon(Icons.delete),
                             ),
@@ -117,11 +122,38 @@ class _CharacterListPageState extends State<CharacterListPage> {
   }
 
   FutureOr<Null> _returnmentSaved(list) {
-    var newList = (list as List<dynamic>)
-        .map((e) => e is Character ? e : Character.fromJson(e))
-        .toList();
-    setState(() {
-      characters = newList;
-    });
+    if (list != null) {
+      var newList = (list as List<dynamic>)
+          .map((e) => e is Character ? e : Character.fromJson(e))
+          .toList();
+      setState(() {
+        characters = newList;
+      });
+    }
   }
+}
+
+Future<bool?> confirmDeletedModal(BuildContext context) async {
+  return showDialog<bool>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text('Tem certeza que quer deletar'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+            },
+            child: Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(true);
+            },
+            child: Text('Confirmar'),
+          ),
+        ],
+      );
+    },
+  );
 }
