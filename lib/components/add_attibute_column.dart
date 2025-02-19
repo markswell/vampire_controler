@@ -81,7 +81,19 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                                             }
                                           });
                                         }
-                                      : () async {},
+                                      : () async {
+                                          openAttributeRemoveModal(context,
+                                                  widget.attributes ?? [])
+                                              .then((att) {
+                                            bool isNotNull = att != null;
+                                            if (isNotNull) {
+                                              widget.attributes?.clear();
+                                              widget.attributes?.addAll(
+                                                  att as Iterable<Attribute>);
+                                              setState(() {});
+                                            }
+                                          });
+                                        },
                                   icon: Icon(
                                     Icons.remove,
                                     color: Colors.black,
@@ -313,6 +325,46 @@ Future<List<Describle>?> openDescridabledRemoveModal(
                         onPressed: () {
                           var indexWhere = listaModificavel
                               .indexWhere((el) => e.id == el.id);
+                          listaModificavel.removeAt(indexWhere);
+                          Navigator.of(context).pop(listaModificavel);
+                        },
+                        icon: Icon(Icons.delete),
+                      ),
+                    ],
+                  );
+                }),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+Future<List<Attribute>?> openAttributeRemoveModal(
+    BuildContext context, List<Attribute> descridables) async {
+  List<Attribute> listaModificavel = List.from(descridables);
+
+  return showDialog<List<Attribute>>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text('Delete o indesejado'),
+        content: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.4,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                ...listaModificavel.map((e) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(e.description ?? ''),
+                      IconButton(
+                        onPressed: () {
+                          var indexWhere = listaModificavel.indexWhere(
+                              (el) => e.description == el.description);
                           listaModificavel.removeAt(indexWhere);
                           Navigator.of(context).pop(listaModificavel);
                         },
