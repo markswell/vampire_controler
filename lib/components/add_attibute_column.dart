@@ -171,9 +171,14 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      e.title ?? '',
-                                      style: TextStyle(fontSize: 15),
+                                    GestureDetector(
+                                      onTap: () {
+                                        showDescridable(context, e);
+                                      },
+                                      child: Text(
+                                        e.title ?? '',
+                                        style: TextStyle(fontSize: 15),
+                                      ),
                                     ),
                                     Spacer(),
                                   ],
@@ -377,6 +382,50 @@ Future<List<Attribute>?> openAttributeRemoveModal(
             ),
           ),
         ),
+      );
+    },
+  );
+}
+
+Future<void> showDescridable(
+    BuildContext context, Describle descridable) async {
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text(descridable.title ?? ''),
+        content: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.4,
+              maxHeight: MediaQuery.of(context).size.height * 0.4,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  descridable.location ?? '',
+                  textAlign: TextAlign.start,
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Text(
+                  descridable.description ?? '',
+                  textAlign: TextAlign.start,
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: Text('Visto'),
+          ),
+        ],
       );
     },
   );
