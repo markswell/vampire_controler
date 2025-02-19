@@ -65,7 +65,7 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                     ),
                     Row(
                       children: [
-                        widget.variable
+                        widget.variable && !widget.uneditable
                             ? IconButton(
                                 onPressed: _isDescridable
                                     ? () async {
