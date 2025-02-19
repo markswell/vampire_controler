@@ -61,7 +61,7 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
                   .toList();
 
               var indexWhere = list.indexWhere((c) => c['id'] == character.id);
-              if (indexWhere == -1) {
+              if (indexWhere < 0) {
                 list.add(character);
               } else {
                 list[indexWhere] = character;

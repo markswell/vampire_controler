@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vampire_controller/components/custom_app_bar.dart';
 import 'package:vampire_controller/model/character.dart';
 import 'package:vampire_controller/pages/character_create.dart';
+import 'package:vampire_controller/repository/shared_preferency_repository.dart';
 import 'package:vampire_controller/utils/AppRoutes.dart';
 
 class CharacterListPage extends StatefulWidget {
@@ -57,22 +58,56 @@ class _CharacterListPageState extends State<CharacterListPage> {
             : ListView.builder(
                 itemCount: characters.length,
                 itemBuilder: (ctx, index) {
-                  return ListTile(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CharacterCreatePage(
-                            character: characters[index],
+                  return Container(
+                    margin: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        GestureDetector(
+                          onTap: () => Navigator.of(context)
+                              .pushNamed(AppRoutes.CHARACTER_STATUS),
+                          child: Column(
+                            children: [
+                              Text(
+                                characters[index].nome,
+                                style: TextStyle(fontSize: 20),
+                              ),
+                              Text(
+                                characters[index].cla,
+                                style: TextStyle(fontSize: 15),
+                              ),
+                            ],
                           ),
                         ),
-                      ).then(_returnmentSaved);
-                    },
-                    title: Text(
-                      characters[index].nome,
-                      style: TextStyle(color: Colors.black),
+                        Row(
+                          children: [
+                            IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => CharacterCreatePage(
+                                      character: characters[index],
+                                    ),
+                                  ),
+                                ).then(_returnmentSaved);
+                              },
+                              icon: Icon(Icons.update),
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                characters.removeAt(index);
+                                SharedPreferencyRepository.saveString(
+                                    Character.CHARACTERES,
+                                    jsonEncode(characters));
+                                setState(() {});
+                              },
+                              icon: Icon(Icons.delete),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    subtitle: Text(characters[index].cla),
                   );
                 },
               ),
@@ -89,3 +124,32 @@ class _CharacterListPageState extends State<CharacterListPage> {
     });
   }
 }
+// ListTile(
+//                     onTap: () {
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => CharacterCreatePage(
+                      //       character: characters[index],
+                      //     ),
+                      //   ),
+                      // ).then(_returnmentSaved);
+//                     },
+//                     trailing: IconButton(
+//                       onPressed: () {
+                        // characters.removeAt(index);
+                        // SharedPreferencyRepository.saveString(
+                        //     Character.CHARACTERES, jsonEncode(characters));
+                        // setState(() {});
+//                       },
+//                       icon: Icon(
+//                         Icons.delete,
+//                         color: Colors.black,
+//                       ),
+//                     ),
+//                     title: Text(
+//                       characters[index].nome,
+//                       style: TextStyle(color: Colors.black),
+//                     ),
+//                     subtitle: Text(characters[index].cla),
+//                   );
