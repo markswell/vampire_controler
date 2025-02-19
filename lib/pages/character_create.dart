@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:vampire_controller/components/add_attibute_column.dart';
@@ -9,14 +10,16 @@ import 'package:vampire_controller/model/character.dart';
 import 'package:vampire_controller/repository/shared_preferency_repository.dart';
 
 class CharacterCreatePage extends StatefulWidget {
-  const CharacterCreatePage({super.key});
+  Character? character;
+  CharacterCreatePage({super.key, this.character});
 
   @override
   State<CharacterCreatePage> createState() => _CharacterCreatePageState();
 }
 
 class _CharacterCreatePageState extends State<CharacterCreatePage> {
-  var character = Character(
+  var characterVoid = Character(
+    id: Random().nextDouble().toString(),
     nome: '',
     jogador: '',
     cronica: '',
@@ -42,25 +45,33 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
 
   @override
   Widget build(BuildContext context) {
+    var character = widget.character ?? characterVoid;
+
     var appBar = CustomAppBar.create();
     appBar.actions!.add(
       IconButton(
         onPressed: () {
-          var characteresListFuture =
-              SharedPreferencyRepository.getString(Character.CHARACTERES);
-          characteresListFuture.then((characteresListString) {
-            List<dynamic> characteresListDynamic = jsonDecode(
-                characteresListString.isEmpty ? '[]' : characteresListString);
+          SharedPreferencyRepository.getString(Character.CHARACTERES).then(
+            (characteresListString) {
+              List<dynamic> characteresListDynamic = jsonDecode(
+                  characteresListString.isEmpty ? '[]' : characteresListString);
 
-            var list = characteresListDynamic
-                .map((e) => jsonDecode(jsonEncode(e)))
-                .toList();
+              var list = characteresListDynamic
+                  .map((e) => jsonDecode(jsonEncode(e)))
+                  .toList();
 
-            list.add(character);
-            SharedPreferencyRepository.saveString(
-                Character.CHARACTERES, jsonEncode(list));
-            Navigator.of(context).pop(list);
-          });
+              var indexWhere = list.indexWhere((c) => c['id'] == character.id);
+              if (indexWhere == -1) {
+                list.add(character);
+              } else {
+                list[indexWhere] = character;
+              }
+
+              SharedPreferencyRepository.saveString(
+                  Character.CHARACTERES, jsonEncode(list));
+              Navigator.of(context).pop(list);
+            },
+          );
         },
         icon: Icon(Icons.save),
       ),

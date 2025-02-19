@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:vampire_controller/model/attribute.dart';
 import 'package:vampire_controller/model/describle.dart';
 import 'package:vampire_controller/utils/AttributeUtils.dart';
 
 class Character {
+  String id;
   String nome;
   String jogador;
   String cronica;
@@ -31,6 +34,7 @@ class Character {
   static final String CHARACTERES = 'characteres';
 
   Character({
+    required this.id,
     this.nome = '',
     this.jogador = '',
     this.cronica = '',
@@ -81,6 +85,7 @@ class Character {
 
   static Character fromJson(Map<String, dynamic> json) {
     return Character(
+      id: json['id'],
       nome: json['nome'],
       jogador: json['jogador'],
       cronica: json['cronica'],
@@ -134,6 +139,7 @@ class Character {
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'nome': nome,
       'jogador': jogador,
       'cronica': cronica,

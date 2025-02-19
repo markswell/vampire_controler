@@ -33,6 +33,12 @@ class _CreationFixedPointsState extends State<CreationFixedPoints> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _setPoints(widget.attribute.value);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       height: 40,

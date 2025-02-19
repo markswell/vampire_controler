@@ -58,7 +58,7 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                                       if (value!.isNotEmpty) {
                                         widget.attributes
                                             .add(Attribute(value, 0));
-                                        _vampireExpanded = !_vampireExpanded;
+                                        _vampireExpanded = true;
                                         setState(() {});
                                       }
                                     },

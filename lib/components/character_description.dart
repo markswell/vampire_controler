@@ -10,9 +10,28 @@ class CharacterDescription extends StatefulWidget {
 }
 
 class _CharacterDescriptionState extends State<CharacterDescription> {
+  var nomeController = TextEditingController();
+  var jogadorController = TextEditingController();
+  var cronicaController = TextEditingController();
+  var naturezaController = TextEditingController();
+  var comportamentoController = TextEditingController();
+  var conceitoController = TextEditingController();
+  var claController = TextEditingController();
+  var geracaoController = TextEditingController();
+  var senhorController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
   bool _vampireExpanded = false;
   @override
   Widget build(BuildContext context) {
+    nomeController.text = widget.character.nome;
+    jogadorController.text = widget.character.jogador;
+    cronicaController.text = widget.character.cronica;
+    naturezaController.text = widget.character.natureza;
+    comportamentoController.text = widget.character.comportamento;
+    conceitoController.text = widget.character.conceito;
+    claController.text = widget.character.cla;
+    geracaoController.text = widget.character.geracao;
+    senhorController.text = widget.character.senhor;
     return AnimatedContainer(
       duration: Duration(milliseconds: 0),
       height: _vampireExpanded ? (9 * 50) + 90 : 70,
@@ -40,63 +59,75 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
             height: _vampireExpanded ? (9 * 50) : 0,
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 10),
-              child: Column(
-                children: [
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Nome',
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      controller: nomeController,
+                      decoration: InputDecoration(
+                        hintText: 'Nome',
+                      ),
+                      onChanged: (str) => widget.character.nome = str,
                     ),
-                    onChanged: (str) => widget.character.nome = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Jogador',
+                    TextFormField(
+                      controller: jogadorController,
+                      decoration: InputDecoration(
+                        hintText: 'Jogador',
+                      ),
+                      onChanged: (str) => widget.character.jogador = str,
                     ),
-                    onChanged: (str) => widget.character.jogador = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Crônica',
+                    TextFormField(
+                      controller: cronicaController,
+                      decoration: InputDecoration(
+                        hintText: 'Crônica',
+                      ),
+                      onChanged: (str) => widget.character.cronica = str,
                     ),
-                    onChanged: (str) => widget.character.cronica = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Natureza',
+                    TextFormField(
+                      controller: naturezaController,
+                      decoration: InputDecoration(
+                        hintText: 'Natureza',
+                      ),
+                      onChanged: (str) => widget.character.natureza = str,
                     ),
-                    onChanged: (str) => widget.character.natureza = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Comportamento',
+                    TextFormField(
+                      controller: comportamentoController,
+                      decoration: InputDecoration(
+                        hintText: 'Comportamento',
+                      ),
+                      onChanged: (str) => widget.character.comportamento = str,
                     ),
-                    onChanged: (str) => widget.character.comportamento = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Conceito',
+                    TextFormField(
+                      controller: conceitoController,
+                      decoration: InputDecoration(
+                        hintText: 'Conceito',
+                      ),
+                      onChanged: (str) => widget.character.conceito = str,
                     ),
-                    onChanged: (str) => widget.character.conceito = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Clã',
+                    TextFormField(
+                      controller: claController,
+                      decoration: InputDecoration(
+                        hintText: 'Clã',
+                      ),
+                      onChanged: (str) => widget.character.cla = str,
                     ),
-                    onChanged: (str) => widget.character.cla = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Geração',
+                    TextFormField(
+                      controller: geracaoController,
+                      decoration: InputDecoration(
+                        hintText: 'Geração',
+                      ),
+                      onChanged: (str) => widget.character.geracao = str,
                     ),
-                    onChanged: (str) => widget.character.geracao = str,
-                  ),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Senhor',
+                    TextFormField(
+                      controller: senhorController,
+                      decoration: InputDecoration(
+                        hintText: 'Senhor',
+                      ),
+                      onChanged: (str) => widget.character.senhor = str,
                     ),
-                    onChanged: (str) => widget.character.senhor = str,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
