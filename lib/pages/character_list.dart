@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vampire_controller/components/custom_app_bar.dart';
 import 'package:vampire_controller/model/character.dart';
 import 'package:vampire_controller/pages/character_create.dart';
+import 'package:vampire_controller/pages/image_view.dart';
 import 'package:vampire_controller/repository/shared_preferency_repository.dart';
 import 'package:vampire_controller/utils/AppRoutes.dart';
 
@@ -76,6 +78,35 @@ class _CharacterListPageState extends State<CharacterListPage> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          !characters[index].imageUrl.isEmpty
+                              ? GestureDetector(
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (context) => ImageView(
+                                          imabeUrl: characters[index].imageUrl,
+                                          id: characters[index].id,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: Hero(
+                                    tag: characters[index].id,
+                                    child: ClipOval(
+                                      child: Image.file(
+                                        File(characters[index].imageUrl),
+                                        width: 60,
+                                        height: 60,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : Icon(
+                                  Icons.person,
+                                  size: 30,
+                                  color: Colors.grey[600],
+                                ),
                           Column(
                             children: [
                               Text(

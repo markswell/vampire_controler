@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:vampire_controller/model/character.dart';
 
 class CharacterDescription extends StatefulWidget {
@@ -23,6 +26,20 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
   var senhorController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool _vampireExpanded = false;
+
+  void _selectImage() {
+    final ImagePicker _picker = ImagePicker();
+    _picker
+        .pickImage(source: ImageSource.gallery, maxWidth: 600.0)
+        .then((imageUrl) {
+      if (imageUrl != null) {
+        setState(() {
+          widget.character.imageUrl = imageUrl!.path;
+        });
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     nomeController.text = widget.character.nome;
@@ -36,7 +53,7 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
     senhorController.text = widget.character.senhor;
     return AnimatedContainer(
       duration: Duration(milliseconds: 0),
-      height: _vampireExpanded ? (9 * 50) + 60 : 60,
+      height: _vampireExpanded ? (9 * 50) + 120 : 60,
       child: Column(
         children: [
           ListTile(
@@ -61,13 +78,50 @@ class _CharacterDescriptionState extends State<CharacterDescription> {
           ),
           AnimatedContainer(
             duration: Duration(milliseconds: 0),
-            height: _vampireExpanded ? (9 * 50) : 0,
+            height: _vampireExpanded ? (9 * 50) + 60 : 0,
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 10),
               child: Form(
                 key: _formKey,
                 child: Column(
                   children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 60,
+                            height: 60,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.grey[300],
+                            ),
+                            child: Center(
+                              child: !widget.character.imageUrl.isEmpty
+                                  ? GestureDetector(
+                                      onTap: _selectImage,
+                                      child: ClipOval(
+                                        child: Image.file(
+                                          File(widget.character.imageUrl),
+                                          width: 60,
+                                          height: 60,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    )
+                                  : IconButton(
+                                      onPressed: _selectImage,
+                                      icon: Icon(
+                                        Icons.camera_alt_outlined,
+                                        size: 30,
+                                        color: Colors.grey[600],
+                                      ),
+                                    ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     TextFormField(
                       readOnly: widget.uneditable,
                       controller: nomeController,

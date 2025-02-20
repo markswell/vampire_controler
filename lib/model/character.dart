@@ -6,6 +6,7 @@ import 'package:vampire_controller/utils/AttributeUtils.dart';
 
 class Character {
   String id;
+  String imageUrl;
   String nome;
   String jogador;
   String cronica;
@@ -37,6 +38,7 @@ class Character {
 
   Character({
     required this.id,
+    this.imageUrl = '',
     this.nome = '',
     this.jogador = '',
     this.cronica = '',
@@ -93,6 +95,7 @@ class Character {
   static Character fromJson(Map<String, dynamic> json) {
     return Character(
       id: json['id'],
+      imageUrl: json['imageUrl'],
       nome: json['nome'],
       jogador: json['jogador'],
       cronica: json['cronica'],
@@ -151,6 +154,7 @@ class Character {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'imageUrl': imageUrl,
       'nome': nome,
       'jogador': jogador,
       'cronica': cronica,
