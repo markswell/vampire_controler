@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:vampire_controller/model/attribute.dart';
 
 class VerticalPoints extends StatefulWidget {
-  final String title;
+  final Attribute attribute;
 
-  const VerticalPoints({super.key, required this.title});
+  const VerticalPoints({super.key, required this.attribute});
 
   @override
   State<VerticalPoints> createState() => _VerticalPointsState();
@@ -19,6 +20,12 @@ class _VerticalPointsState extends State<VerticalPoints> {
     'lib/assets/ponto_volatil_marcado_tres.png',
     'lib/assets/ponto_volatil_cheio.png',
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _position = widget.attribute.value;
+  }
 
   String _getIcon() {
     return icons[_position];
@@ -39,6 +46,7 @@ class _VerticalPointsState extends State<VerticalPoints> {
     }
     setState(() {
       _position = position;
+      widget.attribute.value = position;
     });
   }
 
@@ -50,7 +58,7 @@ class _VerticalPointsState extends State<VerticalPoints> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            widget.title,
+            widget.attribute.description,
             style: TextStyle(
               fontSize: 20,
             ),

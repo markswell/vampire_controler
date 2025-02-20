@@ -11,7 +11,9 @@ class Attributeutils {
   static final String CONECIMENTOS =
       " Acadêmicos, Computação, Finanças, Investigação, Direito, Medicina, Ocultismo, Política, Ciências, Tecnologia";
   static final String VIRTUDES =
-      " Conciência/Convicção, Autocontrole/Instinto, Coragem";
+      " Conciência/Convicção, Autocontrole/Instinto, Coragem, Humanidade, Força de vontade";
+  static final String VITALIDADE =
+      ' Escoriado, Machucado -1, Ferido -1, Ferido gravemente -2, Espancado -2, Aleijado -5, Incapacitado';
 
   static List<Attribute> createStributes(String list) {
     List<Attribute> attributes = [];

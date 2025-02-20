@@ -1,41 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:vampire_controller/model/attribute.dart';
 
 import '../components/vertical_points.dart';
 
 class VerticalPointsList extends StatefulWidget {
-  const VerticalPointsList({super.key});
+  List<Attribute> attribtes;
+  VerticalPointsList({
+    super.key,
+    required this.attribtes,
+  });
 
   @override
   State<VerticalPointsList> createState() => _VerticalPointsListState();
 }
 
 class _VerticalPointsListState extends State<VerticalPointsList> {
-  List<String> points = [
-    'Escoriado',
-    'Machucado -1',
-    'Ferido -1',
-    'Ferido Gravemente -2',
-    'Espancado -2',
-    'Aleijado -5',
-    'Incapacitado'
-  ];
-
   void _lass() {
-    if (points.length > 7) {
+    if (widget.attribtes.length > 7) {
       setState(() {
-        points.remove(points[0]);
+        widget.attribtes.remove(widget.attribtes[0]);
       });
     }
   }
 
   void _add() {
     setState(() {
-      points = ['Escoriado', ...points];
+      // widget.attribtes = [Attribute('Escoriado', 0), ...widget.attribtes];
+      widget.attribtes.insert(0, Attribute(' Escoriado', 0));
     });
   }
 
   List<VerticalPoints> getVerticalPoints() {
-    return points.map((e) => VerticalPoints(title: e)).toList();
+    return widget.attribtes
+        .map((e) => VerticalPoints(
+              attribute: e,
+            ))
+        .toList();
   }
 
   @override

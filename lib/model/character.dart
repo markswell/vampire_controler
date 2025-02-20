@@ -24,8 +24,10 @@ class Character {
   List<Attribute> disciplinas;
   List<Attribute> antecedentes;
   List<Attribute> virtudes;
+  List<Attribute> vitalidade;
   Attribute humanidade;
   Attribute forcaVontade;
+  Attribute forcaVontadeAtual;
   Attribute pontosSangue;
   List<Describle>? qualidades;
   List<Describle>? defeitos;
@@ -53,8 +55,10 @@ class Character {
     this.disciplinas = const [],
     this.antecedentes = const [],
     this.virtudes = const [],
+    this.vitalidade = const [],
     required this.humanidade,
     required this.forcaVontade,
+    required this.forcaVontadeAtual,
     required this.pontosSangue,
     this.qualidades = const [],
     this.defeitos = const [],
@@ -81,6 +85,9 @@ class Character {
     this.virtudes = virtudes.isEmpty
         ? Attributeutils.createStributes(Attributeutils.VIRTUDES)
         : virtudes;
+    this.vitalidade = vitalidade.isEmpty
+        ? Attributeutils.createStributes(Attributeutils.VITALIDADE)
+        : vitalidade;
   }
 
   static Character fromJson(Map<String, dynamic> json) {
@@ -122,8 +129,12 @@ class Character {
       virtudes: (json['virtudes'] as List<dynamic>)
           .map((t) => Attribute.fromJson(t))
           .toList(),
+      vitalidade: (json['vitalidade'] as List<dynamic>)
+          .map((t) => Attribute.fromJson(t))
+          .toList(),
       humanidade: Attribute.fromJson(json['humanidade']),
       forcaVontade: Attribute.fromJson(json['forcaVontade']),
+      forcaVontadeAtual: Attribute.fromJson(json['forcaVontadeAtual']),
       pontosSangue: Attribute.fromJson(json['pontosSangue']),
       qualidades: (json['qualidades'] as List<dynamic>)
           .map((q) => Describle.fromJson(q))
@@ -158,8 +169,10 @@ class Character {
       'disciplinas': disciplinas,
       'antecedentes': antecedentes,
       'virtudes': virtudes,
+      'vitalidade': vitalidade,
       'humanidade': humanidade,
       'forcaVontade': forcaVontade,
+      'forcaVontadeAtual': forcaVontadeAtual,
       'pontosSangue': pontosSangue,
       'qualidades': qualidades,
       'defeitos': defeitos,

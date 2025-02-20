@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vampire_controller/components/custom_app_bar.dart';
 import 'package:vampire_controller/model/character.dart';
 import 'package:vampire_controller/pages/character_create.dart';
+import 'package:vampire_controller/pages/player_status.dart';
 import 'package:vampire_controller/repository/shared_preferency_repository.dart';
 import 'package:vampire_controller/utils/AppRoutes.dart';
 
@@ -64,8 +65,21 @@ class _CharacterListPageState extends State<CharacterListPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         GestureDetector(
-                          onTap: () => Navigator.of(context)
-                              .pushNamed(AppRoutes.CHARACTER_STATUS),
+                          onTap: () {
+                            Navigator.of(context)
+                                .push(
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    PlayerStatus(character: characters[index]),
+                              ),
+                            )
+                                .then((e) {
+                              SharedPreferencyRepository.saveString(
+                                  Character.CHARACTERES,
+                                  jsonEncode(characters));
+                              setState(() {});
+                            });
+                          },
                           child: Column(
                             children: [
                               Text(

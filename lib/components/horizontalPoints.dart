@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vampire_controller/model/attribute.dart';
 
 import '../utils/PointsUtils.dart';
 
@@ -6,11 +7,13 @@ class Horizontalpoints extends StatefulWidget {
   final String title;
   final String empty;
   final String filled;
+  final Attribute attribute;
 
   const Horizontalpoints({
     super.key,
     required this.title,
     required this.empty,
+    required this.attribute,
     required this.filled,
   });
 
@@ -22,6 +25,20 @@ class _Horizontalpoints extends State<Horizontalpoints> {
   int current = 0;
   int max = 10;
 
+  @override
+  void initState() {
+    super.initState();
+    current = widget.attribute.value;
+    _verifyMax();
+  }
+
+  void _verifyMax() {
+    if (current > max) {
+      max += 5;
+      _verifyMax();
+    }
+  }
+
   void _setPoints(int current) {
     setState(() {
       if (current == 1 && this.current == 1) {
@@ -29,6 +46,7 @@ class _Horizontalpoints extends State<Horizontalpoints> {
       } else {
         this.current = current;
       }
+      widget.attribute.value = current;
     });
   }
 

@@ -44,16 +44,24 @@ class _CreationFixedPointsState extends State<CreationFixedPoints> {
   Widget build(BuildContext context) {
     return Container(
       height: 40,
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
       child: SizedBox(
         height: 60,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              widget.title,
-              style: TextStyle(fontSize: 15),
+            SizedBox(
+              width: MediaQuery.of(context).size.width / 3,
+              child: FittedBox(
+                alignment: Alignment.centerLeft,
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  widget.title,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(fontSize: 15),
+                ),
+              ),
             ),
             Row(
               children: [

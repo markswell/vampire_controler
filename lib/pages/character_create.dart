@@ -45,6 +45,7 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
     rituais: [],
     humanidade: Attribute('Humanidade', 0),
     forcaVontade: Attribute('Força de Vontade', 0),
+    forcaVontadeAtual: Attribute('forcaVontadeAtual', 0),
     pontosSangue: Attribute('Pontos de Sangue', 0),
   );
 
@@ -149,7 +150,7 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
               AddAttibuteColumn(
                 uneditable: widget.uneditable,
                 variable: false,
-                max: 5,
+                max: 10,
                 attributes: character.virtudes,
                 title: 'Virtudes',
               ),
