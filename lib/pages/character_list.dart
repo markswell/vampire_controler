@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vampire_controller/components/custom_app_bar.dart';
 import 'package:vampire_controller/model/character.dart';
 import 'package:vampire_controller/pages/character_create.dart';
-import 'package:vampire_controller/pages/player_status.dart';
 import 'package:vampire_controller/repository/shared_preferency_repository.dart';
 import 'package:vampire_controller/utils/AppRoutes.dart';
 
@@ -59,28 +58,25 @@ class _CharacterListPageState extends State<CharacterListPage> {
             : ListView.builder(
                 itemCount: characters.length,
                 itemBuilder: (ctx, index) {
-                  return Container(
-                    margin: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.of(context)
-                                .push(
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    PlayerStatus(character: characters[index]),
-                              ),
-                            )
-                                .then((e) {
-                              SharedPreferencyRepository.saveString(
-                                  Character.CHARACTERES,
-                                  jsonEncode(characters));
-                              setState(() {});
-                            });
-                          },
-                          child: Column(
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CharacterCreatePage(
+                            uneditable: true,
+                            character: characters[index],
+                          ),
+                        ),
+                      ).then(_returnmentSaved);
+                    },
+                    child: Container(
+                      margin:
+                          EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
                             children: [
                               Text(
                                 characters[index].nome,
@@ -92,41 +88,40 @@ class _CharacterListPageState extends State<CharacterListPage> {
                               ),
                             ],
                           ),
-                        ),
-                        Row(
-                          children: [
-                            IconButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => CharacterCreatePage(
-                                      uneditable: true,
-                                      character: characters[index],
+                          Row(
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => CharacterCreatePage(
+                                        character: characters[index],
+                                      ),
                                     ),
-                                  ),
-                                ).then(_returnmentSaved);
-                              },
-                              icon: Icon(Icons.visibility_outlined),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                confirmDeletedModal(context).then((confirm) {
-                                  bool delete = confirm ?? false;
-                                  if (delete) {
-                                    characters.removeAt(index);
-                                    SharedPreferencyRepository.saveString(
-                                        Character.CHARACTERES,
-                                        jsonEncode(characters));
-                                    setState(() {});
-                                  }
-                                });
-                              },
-                              icon: Icon(Icons.delete),
-                            ),
-                          ],
-                        ),
-                      ],
+                                  ).then(_returnmentSaved);
+                                },
+                                icon: Icon(Icons.edit),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  confirmDeletedModal(context).then((confirm) {
+                                    bool delete = confirm ?? false;
+                                    if (delete) {
+                                      characters.removeAt(index);
+                                      SharedPreferencyRepository.saveString(
+                                          Character.CHARACTERES,
+                                          jsonEncode(characters));
+                                      setState(() {});
+                                    }
+                                  });
+                                },
+                                icon: Icon(Icons.delete),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },

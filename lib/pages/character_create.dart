@@ -7,6 +7,7 @@ import 'package:vampire_controller/components/character_description.dart';
 import 'package:vampire_controller/components/custom_app_bar.dart';
 import 'package:vampire_controller/model/attribute.dart';
 import 'package:vampire_controller/model/character.dart';
+import 'package:vampire_controller/pages/player_status.dart';
 import 'package:vampire_controller/repository/shared_preferency_repository.dart';
 
 class CharacterCreatePage extends StatefulWidget {
@@ -54,46 +55,93 @@ class _CharacterCreatePageState extends State<CharacterCreatePage> {
     var character = widget.character ?? characterVoid;
 
     var appBar = CustomAppBar.create();
-    appBar.actions!.add(
-      IconButton(
-        onPressed: widget.uneditable
-            ? () {
-                setState(() {
-                  widget.uneditable = false;
-                });
-              }
-            : () {
-                SharedPreferencyRepository.getString(Character.CHARACTERES)
-                    .then(
-                  (characteresListString) {
-                    List<dynamic> characteresListDynamic = jsonDecode(
-                        characteresListString.isEmpty
-                            ? '[]'
-                            : characteresListString);
+    if (widget.uneditable) {
+      appBar.actions!.add(
+        IconButton(
+          onPressed: () {
+            Navigator.of(context)
+                .push(
+              MaterialPageRoute(
+                builder: (context) =>
+                    PlayerStatus(character: widget.character!),
+              ),
+            )
+                .then((e) {
+              SharedPreferencyRepository.getString(Character.CHARACTERES)
+                  .then((charactereListString) {
+                var characterListMap =
+                    jsonDecode(charactereListString) as List<dynamic>;
 
-                    var list = characteresListDynamic
-                        .map((e) => jsonDecode(jsonEncode(e)))
-                        .toList();
+                final characters =
+                    characterListMap.map((e) => Character.fromJson(e)).toList();
 
-                    var indexWhere =
-                        list.indexWhere((c) => c['id'] == character.id);
-                    if (indexWhere < 0) {
-                      list.add(character);
-                    } else {
-                      list[indexWhere] = character;
-                    }
+                var indexWhere = characters
+                    .indexWhere((el) => el.id == widget.character!.id);
 
-                    SharedPreferencyRepository.saveString(
-                        Character.CHARACTERES, jsonEncode(list));
-                    Navigator.of(context).pop(list);
-                  },
-                );
-              },
-        icon: Icon(
-          widget.uneditable ? Icons.edit : Icons.save,
+                characters[indexWhere].pontosSangue =
+                    widget.character!.pontosSangue;
+
+                characters[indexWhere].forcaVontadeAtual =
+                    widget.character!.forcaVontadeAtual;
+
+                characters[indexWhere].vitalidade =
+                    widget.character!.vitalidade;
+
+                SharedPreferencyRepository.saveString(
+                    Character.CHARACTERES, jsonEncode(characters));
+                setState(() {});
+              });
+            });
+          },
+          icon: Icon(
+            Icons.switch_left,
+          ),
         ),
-      ),
-    );
+      );
+    }
+
+    if (!widget.uneditable) {
+      appBar.actions!.add(
+        IconButton(
+          onPressed: widget.uneditable
+              ? () {
+                  setState(() {
+                    widget.uneditable = false;
+                  });
+                }
+              : () {
+                  SharedPreferencyRepository.getString(Character.CHARACTERES)
+                      .then(
+                    (characteresListString) {
+                      List<dynamic> characteresListDynamic = jsonDecode(
+                          characteresListString.isEmpty
+                              ? '[]'
+                              : characteresListString);
+
+                      var list = characteresListDynamic
+                          .map((e) => jsonDecode(jsonEncode(e)))
+                          .toList();
+
+                      var indexWhere =
+                          list.indexWhere((c) => c['id'] == character.id);
+                      if (indexWhere < 0) {
+                        list.add(character);
+                      } else {
+                        list[indexWhere] = character;
+                      }
+
+                      SharedPreferencyRepository.saveString(
+                          Character.CHARACTERES, jsonEncode(list));
+                      Navigator.of(context).pop(list);
+                    },
+                  );
+                },
+          icon: Icon(
+            widget.uneditable ? Icons.edit : Icons.save,
+          ),
+        ),
+      );
+    }
     return SafeArea(
       child: Scaffold(
         backgroundColor: Colors.white,
