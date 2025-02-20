@@ -47,7 +47,7 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
               ? 50
               : (_vampireExpanded
                   ? ((_attributeLength > 0
-                      ? (_attributeLength * 60) + 50
+                      ? (_attributeLength * 40) + 50
                       : (_descridableLenght * 25) + 50))
                   : 50),
           child: Padding(
@@ -160,28 +160,33 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                       ? 0
                       : (_vampireExpanded
                           ? (_attributeLength > 0
-                              ? _attributeLength * 60
+                              ? _attributeLength * 40
                               : _descridableLenght * 25)
                           : 0),
                   duration: Duration(milliseconds: 0),
                   child: Column(
                     children: _isDescridable
                         ? [
-                            ..._descridable.map((e) => Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        showDescridable(context, e);
-                                      },
-                                      child: Text(
-                                        e.title ?? '',
-                                        style: TextStyle(fontSize: 15),
+                            ..._descridable.map((e) => SizedBox(
+                                  height: 25,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          showDescridable(context, e);
+                                        },
+                                        child: Text(
+                                          e.title ?? '',
+                                          style: TextStyle(fontSize: 15),
+                                        ),
                                       ),
-                                    ),
-                                    Spacer(),
-                                  ],
+                                      Spacer(),
+                                    ],
+                                  ),
                                 )),
                           ]
                         : [

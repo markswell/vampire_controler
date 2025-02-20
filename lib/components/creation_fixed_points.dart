@@ -45,28 +45,32 @@ class _CreationFixedPointsState extends State<CreationFixedPoints> {
     return Container(
       height: 40,
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            widget.title,
-            style: TextStyle(fontSize: 15),
-          ),
-          Row(
-            children: [
-              ...PointsUtils.points(
-                  context,
-                  widget.max,
-                  current,
-                  widget.uneditable,
-                  PONTO_PERMANENTE_BRANCO,
-                  PONTO_PERMANENTE_PREENCHIDO,
-                  MediaQuery.of(context).size.width / 2,
-                  10,
-                  _setPoints),
-            ],
-          )
-        ],
+      child: SizedBox(
+        height: 60,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              widget.title,
+              style: TextStyle(fontSize: 15),
+            ),
+            Row(
+              children: [
+                ...PointsUtils.points(
+                    context,
+                    widget.max,
+                    current,
+                    widget.uneditable,
+                    PONTO_PERMANENTE_BRANCO,
+                    PONTO_PERMANENTE_PREENCHIDO,
+                    MediaQuery.of(context).size.width / 2,
+                    10,
+                    _setPoints),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
