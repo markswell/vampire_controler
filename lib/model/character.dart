@@ -33,6 +33,7 @@ class Character {
   List<Describle>? qualidades;
   List<Describle>? defeitos;
   List<Describle>? rituais;
+  List<Describle>? anotacoes;
 
   static final String CHARACTERES = 'characteres';
 
@@ -65,6 +66,7 @@ class Character {
     this.qualidades = const [],
     this.defeitos = const [],
     this.rituais = const [],
+    this.anotacoes = const [],
   }) {
     this.fisicos = fisicos.isEmpty
         ? Attributeutils.createStributes(Attributeutils.FISICOS)
@@ -148,6 +150,9 @@ class Character {
       rituais: (json['rituais'] as List<dynamic>)
           .map((q) => Describle.fromJson(q))
           .toList(),
+      anotacoes: (json['anotacoes'] as List<dynamic>)
+          .map((q) => Describle.fromJson(q))
+          .toList(),
     );
   }
 
@@ -181,6 +186,7 @@ class Character {
       'qualidades': qualidades,
       'defeitos': defeitos,
       'rituais': rituais,
+      'anotacoes': anotacoes,
     };
   }
 }

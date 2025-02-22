@@ -6,6 +6,7 @@ import 'package:vampire_controller/model/attribute.dart';
 import 'package:vampire_controller/model/describle.dart';
 
 class AddAttibuteColumn extends StatefulWidget {
+  final bool isAnnotation;
   final bool? isDescridable;
   final bool variable;
   final bool uneditable;
@@ -16,6 +17,7 @@ class AddAttibuteColumn extends StatefulWidget {
 
   const AddAttibuteColumn(
       {super.key,
+      this.isAnnotation = false,
       this.isDescridable = false,
       this.uneditable = false,
       required this.max,
@@ -105,9 +107,9 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                             ? SizedBox(
                                 width: 30,
                                 child: IconButton(
-                                  onPressed: _isDescridable
+                                  onPressed: widget.isAnnotation
                                       ? () async {
-                                          openDescridabledAddModal(
+                                          openDescridabledAnotationAddModal(
                                                   context, widget.title)
                                               .then((value) {
                                             if (value!.id.isNotEmpty) {
@@ -117,20 +119,32 @@ class _AddAttibuteColumnState extends State<AddAttibuteColumn> {
                                             }
                                           });
                                         }
-                                      : () async {
-                                          openTextFieldModal(
-                                                  context, widget.title)
-                                              .then(
-                                            (value) {
-                                              if (value!.isNotEmpty) {
-                                                _attributes
-                                                    .add(Attribute(value, 0));
-                                                _vampireExpanded = true;
-                                                setState(() {});
-                                              }
-                                            },
-                                          );
-                                        },
+                                      : (_isDescridable
+                                          ? () async {
+                                              openDescridabledAddModal(
+                                                      context, widget.title)
+                                                  .then((value) {
+                                                if (value!.id.isNotEmpty) {
+                                                  _descridable.add(value);
+                                                  _vampireExpanded = true;
+                                                  setState(() {});
+                                                }
+                                              });
+                                            }
+                                          : () async {
+                                              openTextFieldModal(
+                                                      context, widget.title)
+                                                  .then(
+                                                (value) {
+                                                  if (value!.isNotEmpty) {
+                                                    _attributes.add(
+                                                        Attribute(value, 0));
+                                                    _vampireExpanded = true;
+                                                    setState(() {});
+                                                  }
+                                                },
+                                              );
+                                            }),
                                   icon: Icon(
                                     Icons.add,
                                     color: Colors.black,
@@ -302,6 +316,66 @@ Future<Describle?> openDescridabledAddModal(
                   id: Random().nextDouble().toString(),
                   description: descricao,
                   location: local,
+                  title: nome));
+            },
+            child: Text('Confirmar'),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+Future<Describle?> openDescridabledAnotationAddModal(
+    BuildContext context, String title) async {
+  String? nome;
+  String? descricao;
+
+  return showDialog<Describle>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.8,
+              maxHeight: MediaQuery.of(context).size.height * 0.4,
+            ),
+            child: Column(
+              children: [
+                TextField(
+                  onChanged: (value) {
+                    nome = value;
+                  },
+                  decoration: InputDecoration(hintText: 'Nome'),
+                ),
+                TextField(
+                  minLines: 3,
+                  maxLines: 10,
+                  onChanged: (value) {
+                    descricao = value;
+                  },
+                  decoration: InputDecoration(hintText: 'Descrição'),
+                )
+              ],
+            ),
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(
+                  Describle(id: '', description: '', location: '', title: ''));
+            },
+            child: Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(Describle(
+                  id: Random().nextDouble().toString(),
+                  description: descricao,
+                  location: '',
                   title: nome));
             },
             child: Text('Confirmar'),
